@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ChevronDown, Download, ArrowDown } from "lucide-react";
 import { personalInfo } from "@/lib/data";
 import Typewriter from "typewriter-effect";
@@ -11,9 +11,22 @@ const fadeUp = (delay: number) => ({
 });
 
 const Hero = () => {
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const reducedMotion = useReducedMotion() ?? false;
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -72]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.82], [1, 0]);
+  const contentScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
-      <div className="relative z-10 text-center px-6 max-w-4xl">
+    <section ref={heroRef} className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
+      <motion.div
+        style={reducedMotion ? undefined : { y: contentY, opacity: contentOpacity, scale: contentScale }}
+        className="relative z-10 text-center px-6 max-w-4xl"
+      >
         <motion.p {...fadeUp(0)} className="text-claude-text-muted font-sans text-lg mb-3">
           Hello, I'm
         </motion.p>
@@ -55,7 +68,7 @@ const Hero = () => {
             Download Resume <Download size={16} />
           </motion.a>
         </motion.div>
-      </div>
+      </motion.div>
 
       {/* Scroll indicator */}
       <motion.div

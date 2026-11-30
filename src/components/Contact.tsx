@@ -4,7 +4,7 @@ import { Mail, Linkedin, Github } from "lucide-react";
 import { personalInfo } from "@/lib/data";
 
 const Contact = () => {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.2 });
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
 
   return (
     <section id="contact" className="py-24 px-6 bg-background" ref={ref}>
@@ -12,7 +12,7 @@ const Contact = () => {
         <motion.h2
           initial={{ opacity: 0, y: 40 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
           className="font-display text-3xl sm:text-4xl font-bold italic text-foreground mb-4"
         >
           Let's Connect
@@ -20,7 +20,7 @@ const Contact = () => {
         <motion.p
           initial={{ opacity: 0, y: 40 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          transition={{ duration: 0.56, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="text-claude-text-secondary font-sans mb-10"
         >
           I'm always open to discussing new opportunities, collaborations, or just talking tech.
@@ -30,7 +30,7 @@ const Contact = () => {
           href={`mailto:${personalInfo.email}`}
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.2 }}
+          transition={{ duration: 0.52, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
           className="inline-flex items-center gap-2 text-lg sm:text-xl font-medium text-primary hover:underline underline-offset-4 mb-10"
         >
           <Mail size={20} />
@@ -40,7 +40,7 @@ const Contact = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.3 }}
+          transition={{ duration: 0.52, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
           className="flex items-center justify-center gap-4"
         >
           <motion.a

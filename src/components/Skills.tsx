@@ -13,7 +13,7 @@ const iconMap: Record<string, React.ReactNode> = {
 };
 
 const Skills = () => {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
 
   return (
     <section id="skills" className="swiss-band py-24 px-6" ref={ref}>
@@ -21,7 +21,7 @@ const Skills = () => {
         <motion.h2
           initial={{ opacity: 0, y: 40 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
           className="font-display text-3xl sm:text-4xl font-bold text-foreground text-center mb-14"
         >
           Technical Skills
@@ -32,7 +32,7 @@ const Skills = () => {
               key={cat.name}
               initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
+              transition={{ duration: 0.52, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="swiss-card p-6"
             >
               <div className="flex items-center gap-3 mb-4">

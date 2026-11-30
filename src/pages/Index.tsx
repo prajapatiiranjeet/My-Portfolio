@@ -6,10 +6,12 @@ import Projects from "@/components/Projects";
 import Education from "@/components/Education";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import ScrollProgress from "@/components/ScrollProgress";
 
 const Index = () => {
   return (
     <main className="bg-background">
+      <ScrollProgress />
       <Navbar />
       <Hero />
       <About />

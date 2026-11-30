@@ -5,7 +5,7 @@ import { education } from "@/lib/data";
 import gfgCert from "@/assets/gfg-certificate.png";
 
 const Education = () => {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.2 });
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
 
   return (
     <section id="education" className="swiss-band py-24 px-6" ref={ref}>
@@ -13,7 +13,7 @@ const Education = () => {
         <motion.h2
           initial={{ opacity: 0, y: 40 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
           className="font-display text-3xl sm:text-4xl font-bold text-foreground text-center mb-14"
         >
           Education
@@ -22,7 +22,7 @@ const Education = () => {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.56, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           className="relative pl-8 border-l-2 border-primary"
         >
           <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary" />
@@ -64,7 +64,7 @@ const Education = () => {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.4 }}
+          transition={{ duration: 0.56, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
           className="mt-12"
         >
           <h3 className="font-display text-2xl font-bold text-foreground text-center mb-8 flex items-center justify-center gap-2">

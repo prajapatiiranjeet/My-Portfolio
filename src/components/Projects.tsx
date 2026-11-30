@@ -29,10 +29,11 @@ function FeaturedProject({ project, reducedMotion }: { project: Project; reduced
   return (
     <motion.article
       layout
-      initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={reducedMotion ? false : { opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
       exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-      transition={{ duration: reducedMotion ? 0 : 0.32, ease: "easeOut" }}
+      transition={{ duration: reducedMotion ? 0 : 0.58, ease: [0.22, 1, 0.36, 1] }}
       className="swiss-card group relative isolate overflow-hidden rounded-none bg-transparent"
     >
       <div className="grid gap-8 p-6 sm:p-9 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:p-11">
@@ -94,10 +95,11 @@ function ProjectCard({ project, index, reducedMotion }: { project: Project; inde
   return (
     <motion.article
       layout
-      initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={reducedMotion ? false : { opacity: 0, y: 28, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.16 }}
       exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
-      transition={{ duration: reducedMotion ? 0 : 0.26, delay: reducedMotion ? 0 : Math.min(index * 0.035, 0.2), ease: "easeOut" }}
+      transition={{ duration: reducedMotion ? 0 : 0.48, delay: reducedMotion ? 0 : Math.min(index * 0.07, 0.28), ease: [0.22, 1, 0.36, 1] }}
       className="swiss-card group relative flex h-full flex-col overflow-hidden rounded-none bg-transparent p-6 sm:p-7"
     >
       <div className="relative flex flex-1 flex-col">
@@ -180,12 +182,12 @@ const Projects = () => {
           })}
         </div>
 
-        <AnimatePresence mode="popLayout" initial={false}>
+        <AnimatePresence mode="sync" initial={false}>
           {featuredProject && <FeaturedProject key={featuredProject.title} project={featuredProject} reducedMotion={reducedMotion} />}
         </AnimatePresence>
 
         <motion.div layout className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          <AnimatePresence mode="popLayout" initial={false}>
+          <AnimatePresence mode="sync" initial={false}>
             {regularProjects.map((project, index) => (
               <ProjectCard key={project.title} project={project} index={index} reducedMotion={reducedMotion} />
             ))}

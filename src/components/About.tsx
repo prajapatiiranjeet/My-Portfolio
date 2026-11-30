@@ -11,7 +11,7 @@ const stats = [
 ];
 
 const About = () => {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.2 });
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
 
   return (
     <section id="about" className="py-24 px-6 bg-background" ref={ref}>
@@ -21,7 +21,7 @@ const About = () => {
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
+            transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
             className="flex justify-center"
           >
             <div className="relative">
@@ -44,7 +44,7 @@ const About = () => {
           <motion.div
             initial={{ opacity: 0, x: 40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
+            transition={{ duration: 0.56, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           >
             <h2 className="font-display text-3xl sm:text-4xl font-bold italic text-foreground mb-6">
               About Me
