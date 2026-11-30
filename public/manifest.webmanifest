@@ -1,0 +1,16 @@
+{
+  "name": "Ranjeet Prajapati | Backend Software Engineer",
+  "short_name": "Ranjeet",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f7f4",
+  "theme_color": "#f8f7f4",
+  "icons": [
+    {
+      "src": "/profile-favicon.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
